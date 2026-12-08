@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday Thatha</title>
+    <style>
+        body {
+            background-color: #646464;
+            color: #787800;
+        }
+
+        h1 {
+            font-size: 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Happy 70<sup>th</sup> Birthday Thatha!!!</h1>
+    <p>
+        70 is an abundant number<br>
+        Tap the switch
+    </p>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.7.0/lib/p5.js"></script>
+    <script>
+        function setup() {
+            createCanvas(500, 500);
+        }
+
+        let flipped = false;
+
+        function draw() {
+            background(100)
+
+            if (flipped) {
+                stroke(200, 0, 0)
+            } else {
+                stroke(100, 0, 0);
+            }
+            strokeWeight(10);
+            noFill()
+            rect(100, 120, 300, 280)
+
+            noStroke();
+            fill(0);
+            rect(60, 200, 80, 50);
+            fill(200, 120, 0);
+            rect(60, 250, 80, 50);
+            stroke(255);
+            strokeWeight(5);
+            line(90, 220, 110, 220)
+            line(90, 280, 110, 280)
+            line(100, 270, 100, 290)
+
+            noStroke();
+            if (flipped) {
+                fill(255, 255, 0, 255);
+                circle(250, 100, 40);
+                fill(255, 255, 0, 50);
+                circle(250, 100, 80);
+                fill(255, 255, 0, 150);
+                circle(250, 100, 60);
+                fill(255, 255, 0, 255);
+                circle(250, 100, 40);
+            } else {
+                fill(120, 120, 0);
+                circle(250, 100, 40)
+            }
+            fill(120)
+            rect(235, 110, 30, 20)
+            fill(100)
+            rect(200, 130, 100, 20)
+
+            if (flipped == false) {
+                fill(100)
+                rect(350, 200, 100, 100)
+                stroke(100, 0, 0);
+                strokeWeight(10);
+                line(400, 200, 450, 300)
+            }
+        }
+
+        function mouseClicked() {
+            if (mouseX > 350 && mouseX < 450 && mouseY > 200 && mouseY < 300) {
+                if (flipped) {
+                    flipped = false;
+                    $("body").css("color", "#787800")
+                } else {
+                    flipped = true;
+                    $("body").css("color", "#b8b800")
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
